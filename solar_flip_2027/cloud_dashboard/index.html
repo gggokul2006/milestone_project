@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolarFlip Cloud — AI & Cloud PV Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">AI + CLOUD ENABLED SELF-CLEANING PV</div>
+        <h1>SolarFlip Cloud Dashboard</h1>
+        <p>Real-time sensing · cloud history · LSTM prediction · vibration cleaning</p>
+      </div>
+      <div class="connection">
+        <span id="cloudDot" class="dot offline"></span>
+        <span id="cloudStatus">Cloud connecting…</span>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="device-box">
+        <span>Device</span>
+        <strong id="deviceId">solar_panel</strong>
+      </div>
+      <div class="toolbar-actions">
+        <button id="refreshBtn" class="ghost">Refresh</button>
+        <button id="cleanBtn" class="primary">Start Cleaning</button>
+      </div>
+    </section>
+
+    <section class="status-banner" id="statusBanner">
+      <div>
+        <span class="small-label">SYSTEM STATUS</span>
+        <strong id="systemStatus">WAITING FOR DATA</strong>
+      </div>
+      <div class="banner-meta">
+        <span>Last update</span>
+        <strong id="lastUpdate">—</strong>
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <span class="label">Temperature</span>
+        <div class="metric"><strong id="temperature">—</strong><span>°C</span></div>
+      </article>
+      <article class="card">
+        <span class="label">Humidity</span>
+        <div class="metric"><strong id="humidity">—</strong><span>%</span></div>
+      </article>
+      <article class="card">
+        <span class="label">Dust / LDR</span>
+        <div class="metric"><strong id="dust">—</strong><span>digital</span></div>
+      </article>
+      <article class="card">
+        <span class="label">Voltage</span>
+        <div class="metric"><strong id="voltage">—</strong><span>V</span></div>
+      </article>
+      <article class="card">
+        <span class="label">Current</span>
+        <div class="metric"><strong id="current">—</strong><span>A</span></div>
+      </article>
+      <article class="card accent">
+        <span class="label">Output Power</span>
+        <div class="metric"><strong id="power">—</strong><span>W</span></div>
+      </article>
+      <article class="card ai-card">
+        <span class="label">LSTM Cleaning Probability</span>
+        <div class="metric"><strong id="aiProb">—</strong><span>%</span></div>
+        <div class="progress"><span id="aiProgress"></span></div>
+      </article>
+      <article class="card">
+        <span class="label">Cleaning Status</span>
+        <div class="metric"><strong id="cleaningStatus">—</strong></div>
+        <span id="cleaningMeta" class="subtle">No event</span>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Live & Historical Power</h2>
+            <span>Cloud-stored voltage × current</span>
+          </div>
+          <span class="chip" id="historyCount">0 points</span>
+        </div>
+        <canvas id="powerChart"></canvas>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Sensor Trends</h2>
+            <span>Temperature and LDR state</span>
+          </div>
+        </div>
+        <canvas id="sensorChart"></canvas>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>AI Prediction</h2>
+            <span>Latest temporal window sent to the cloud AI service</span>
+          </div>
+          <span class="chip" id="aiStatus">Waiting</span>
+        </div>
+        <div class="ai-summary">
+          <div class="big-prob" id="aiBigProb">—%</div>
+          <div>
+            <strong id="aiDecision">Collecting sequence…</strong>
+            <p id="aiDetail">The LSTM needs five consecutive readings before inference.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Cloud Architecture</h2>
+            <span>Implemented data path</span>
+          </div>
+        </div>
+        <div class="architecture-container">
+  <img src="archiuuu.jpg" alt="Cloud Architecture Data Path" class="architecture-img" />
+</div>
+      </article>
+    </section>
+
+    <section class="panel history-panel"> 
+  <div class="panel-head"> 
+    <div> 
+      <h2>Cleaning History</h2> 
+      <span>Before/after performance records from the cloud</span> 
+    </div> 
+  </div> 
+
+  <div class="table-wrap"> 
+    <table> 
+      <thead> 
+        <tr> 
+          <th>Time</th>
+          <th>Trigger</th>
+          <th>Before Power</th>
+          <th>After Power</th> 
+          <th>Dust / LDR Before</th>
+          <th>Dust / LDR After</th>
+          <th>Power Improvement</th>
+          <th>Status</th> 
+        </tr> 
+      </thead> 
+
+      <tbody id="eventsBody"> 
+        <tr>
+          <td colspan="8" class="empty">
+            No cleaning events stored yet.
+          </td>
+        </tr> 
+      </tbody> 
+    </table> 
+  </div>
+
+  <div class="pagination" id="eventsPagination">
+    <button id="eventsPrev" disabled>Previous</button>
+    <span id="eventsPageInfo">Page 1 of 1</span>
+    <button id="eventsNext" disabled>Next</button>
+  </div>
+
+</section>
+
+    <footer>
+      SolarFlip Cloud prototype · Firebase Realtime Database · Cloud LSTM inference
+    </footer>
+  </div>
+</body>
+</html>

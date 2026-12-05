@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "solar_panel": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
