@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: solarflip-cloud-ai
+    runtime: python
+    rootDir: cloud_ai
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PROBLEM_THRESHOLD
+        value: "0.5"
