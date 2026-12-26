@@ -42,16 +42,16 @@
 #include <time.h>
 
 // ---------------------- USER CONFIG ----------------------
-const char* WIFI_SSID     = "Project";
-const char* WIFI_PASSWORD = "gggokul6";
+const char* WIFI_SSID     = "";
+const char* WIFI_PASSWORD = "";
 
 // Firebase Realtime Database URL, for example:
-// https://your-project-default-rtdb.firebaseio.com
-const char* FIREBASE_DATABASE_URL = "https://solar-flip-2027-default-rtdb.firebaseio.com/";
-const char* FIREBASE_API_KEY      = "AIzaSyCmoxunuaurDA9x56R2XORmaSb29dy_B6w";
 
-const char* FIREBASE_EMAIL = "esp32@solarflip.com";
-const char* FIREBASE_PASSWORD = "SolarFlip@12345";
+const char* FIREBASE_DATABASE_URL = "";
+const char* FIREBASE_API_KEY      = "";
+
+const char* FIREBASE_EMAIL = "";
+const char* FIREBASE_PASSWORD = "";
 
 // Email/password Firebase Auth is used by the prototype firmware.
 String firebaseIdToken = "";
